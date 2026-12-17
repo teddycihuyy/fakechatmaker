@@ -1,28 +1,19 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>FAKE iOS MAKER</title>
+<title>ConTools</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#050505;color:#fff;min-height:100vh;display:flex;justify-content:center}
 .app{width:100%;max-width:430px;min-height:100vh;background:#050505;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.app::before{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);top:-150px;left:50%;transform:translateX(-50%);filter:blur(20px);pointer-events:none}
 .top{padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;border:1px solid rgba(255,255,255,.3);border-radius:10px;display:grid;place-items:center;box-shadow:0 0 20px rgba(255,255,255,.15);background:rgba(255,255,255,.03)}
 .logo b{font-size:13px;letter-spacing:2px}
-.logo small{display:block;font-size:9px;letter-spacing:2px;opacity:.4;font-weight:300;margin-top:1px}
-.pill{font-size:10px;letter-spacing:1px;border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:99px;opacity:.7}
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 20px;position:relative;z-index:2}
-.mode{text-align:center;padding:11px 2px;border-radius:11px;font-size:9px;letter-spacing:.5px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#aaa}
-.mode.active{background:#fff;color:#000;box-shadow:0 0 22px rgba(255,255,255,.35);font-weight:700}
-.tabs{display:flex;gap:8px;padding:10px 20px 0;position:relative;z-index:2}
-.tab{flex:1;text-align:center;padding:10px;border-radius:11px;font-size:10px;letter-spacing:1px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#aaa}
-.tab.active{background:#fff;color:#000;font-weight:700}
+.logo small{display:block;font-size:9px;letter-spacing:2px;opacity:.4;margin-top:1px}
+.pill{font-size:10px;border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:99px;opacity:.7}
 .content{flex:1;overflow-y:auto;padding:16px 20px 20px;position:relative;z-index:2}
 .content::-webkit-scrollbar{display:none}
 label{font-size:9px;letter-spacing:2px;opacity:.4;text-transform:uppercase;display:block;margin:16px 0 8px}
@@ -32,30 +23,45 @@ textarea{min-height:58px;resize:none}
 select option{background:#111}
 .row{display:flex;gap:10px}
 .chip{flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:11px;cursor:pointer;text-align:center}
-.chip.active{background:#fff;color:#000;font-weight:700;box-shadow:0 0 18px rgba(255,255,255,.3)}
+.chip.active{background:#fff;color:#000;font-weight:700}
 .toggle{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-bottom:8px}
 .toggle b{font-size:12px;font-weight:500}
 .toggle small{display:block;font-size:10px;opacity:.4;margin-top:2px}
 .switch{width:44px;height:26px;background:#333;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0}
 .switch::after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
-.switch.on{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.switch.on{background:#fff}
 .switch.on::after{left:20px;background:#000}
 .btn{width:100%;padding:14px;border-radius:13px;border:none;font-weight:700;font-size:12px;letter-spacing:1px;cursor:pointer;margin-top:10px}
-.btn-white{background:#fff;color:#000;box-shadow:0 0 26px rgba(255,255,255,.35)}
+.btn-white{background:#fff;color:#000}
 .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.18);color:#fff}
-.btn:disabled{opacity:.5}
 .hint{font-size:10px;opacity:.35;text-align:center;margin-top:12px;line-height:1.5}
 .dl-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:14px}
-.dl-box b{font-size:11px;letter-spacing:1.5px}
-.dl-box p{font-size:10px;opacity:.45;margin:4px 0 10px;line-height:1.5}
 .seg{display:flex;background:#111;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:4px;gap:4px}
 .seg button{flex:1;padding:10px;border-radius:8px;border:none;background:transparent;color:#aaa;font-size:11px;font-weight:700;cursor:pointer}
 .seg button.active{background:#fff;color:#000}
 .file-btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:12px;cursor:pointer}
-.file-icon{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 16px rgba(255,255,255,.25);overflow:hidden}
+.file-icon{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
 .file-icon img{width:100%;height:100%;object-fit:cover}
 .file-btn b{font-size:12px;display:block}
 .file-btn small{font-size:10px;opacity:.45;display:block;margin-top:2px}
+.home-hero{text-align:center;padding:14px 0 18px}
+.home-hero h1{font-size:28px;line-height:1.1}
+.home-hero p{font-size:12px;opacity:.45;margin-top:8px;line-height:1.5}
+.home-card{display:flex;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;margin-bottom:12px;cursor:pointer}
+.home-card .icon{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.home-card .icon.dark{background:#111;border:1px solid rgba(255,255,255,.2)}
+.home-card h2{font-size:15px}
+.home-card p{font-size:11px;opacity:.5;line-height:1.5;margin-top:4px}
+.back-btn{font-size:12px;opacity:.7;cursor:pointer;margin-bottom:10px}
+.range{width:100%;accent-color:#fff}
+.lq-preview{width:100%;border-radius:16px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);min-height:220px;display:grid;place-items:center}
+.lq-preview canvas{width:100%;display:block}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 20px;position:relative;z-index:2}
+.mode{text-align:center;padding:11px 2px;border-radius:11px;font-size:9px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#aaa}
+.mode.active{background:#fff;color:#000;font-weight:700}
+.tabs{display:flex;gap:8px;padding:10px 20px 0;position:relative;z-index:2}
+.tab{flex:1;text-align:center;padding:10px;border-radius:11px;font-size:10px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#aaa}
+.tab.active{background:#fff;color:#000;font-weight:700}
 .chat-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .chat-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}
 .chat-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
@@ -64,42 +70,45 @@ select option{background:#111}
 .chat-item .txt{flex:1;min-width:0}
 .chat-item .txt b{font-size:11px;display:block}
 .chat-item .txt span{font-size:12px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-item .time{font-size:10px;opacity:.4}
-.chat-item .del{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;display:grid;place-items:center;flex-shrink:0;font-size:13px}
-.iphone{background:#000;border-radius:44px;padding:9px;box-shadow:0 0 0 1px #222,0 20px 50px rgba(0,0,0,.7),0 0 40px rgba(255,255,255,.08)}
-.screen{background:#EFEAE2;border-radius:36px;overflow:hidden;height:640px;display:flex;flex-direction:column;color:#000;position:relative}
+.chat-item .txt .reply-badge{font-size:10px;color:#FFD166;margin-top:2px}
+.chat-item .del{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;flex-shrink:0}
+.iphone{background:#000;border-radius:44px;padding:9px}
+.screen{background:#ECE5DD;border-radius:36px;overflow:hidden;height:640px;display:flex;flex-direction:column;color:#000;position:relative}
 .statusbar{height:46px;background:#F6F6F6;display:flex;align-items:center;justify-content:space-between;padding:11px 26px 0;position:relative;flex-shrink:0;z-index:5}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:#000;border-radius:20px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px}
-.island::after{content:"";width:8px;height:8px;background:#1a1a2e;border-radius:50%}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:#000;border-radius:20px}
 .island.hidden-island{display:none!important}
 .status-left{font-size:14px;font-weight:600}
 .status-right{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.ios-signal{display:flex;align-items:flex-end;gap:1.5px;height:11px}
+.ios-signal span{display:block;width:3px;background:#000;border-radius:1px}
+.ios-signal span:nth-child(1){height:4px}.ios-signal span:nth-child(2){height:6px}.ios-signal span:nth-child(3){height:8px}.ios-signal span:nth-child(4){height:11px}
 .battery{display:flex;align-items:center;gap:2px}
-.battery-body{width:25px;height:12px;border:1px solid rgba(0,0,0,.35);border-radius:3.5px;padding:1.5px;position:relative}
+.battery-body{width:25px;height:12px;border:1px solid rgba(0,0,0,.35);border-radius:3.5px;padding:1.5px}
 .battery-fill{height:100%;background:#000;border-radius:1.5px}
-.battery-cap{width:2px;height:4px;background:rgba(0,0,0,.4);border-radius:0 1px 1px 0}
-.wa-head{background:#F6F6F6;padding:2px 8px 8px;display:flex;align-items:center;gap:4px;border-bottom:.5px solid #D9D9D9;flex-shrink:0}
-.back{font-size:28px;color:#007AFF;font-weight:200;line-height:1;padding:0 2px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#D9D9D9;display:grid;place-items:center;font-weight:600;color:#666;overflow:hidden;flex-shrink:0;font-size:15px}
+.battery-cap{width:2px;height:4px;background:rgba(0,0,0,.4)}
+.wa-head{background:#F6F6F6;padding:4px 10px 8px;display:flex;align-items:center;gap:10px;border-bottom:.5px solid #D9D9D9;flex-shrink:0}
+.back{font-size:28px;color:#007AFF;font-weight:200}
+.avatar{width:38px;height:38px;border-radius:50%;background:#D9D9D9;display:grid;place-items:center;font-weight:600;color:#666;overflow:hidden;flex-shrink:0;font-size:15px}
 .avatar img,.avatar-big img{width:100%;height:100%;object-fit:cover}
-.wa-head b{font-size:16px;line-height:1.1;display:block;font-weight:600}
-.wa-head small{font-size:12px;color:#666}
-/* BUBBLE FIX - LEBIH KECIL, DPI GEDE, GAK NEMPEL */
-.chat{flex:1;overflow-y:auto;padding:10px 10px 12px;display:flex;flex-direction:column;gap:5px;background-color:#EFEAE2;background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:18px 18px}
-.enc{font-size:10.5px;text-align:center;background:#FDEEB8;color:#3B2F00;padding:7px 10px;border-radius:8px;line-height:1.35;margin:6px 24px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.date{font-size:10.5px;background:#fff;padding:4px 9px;border-radius:8px;align-self:center;color:#555;box-shadow:0 1px 1px rgba(0,0,0,.08);margin:8px 0 4px}
-.bubble{max-width:72%;padding:6px 8px 5px;font-size:13.5px;line-height:1.28;position:relative;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12);font-family:'Inter','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
-.bubble.me{align-self:flex-end;background:#D9FDD3;border-radius:10px 10px 2px 10px;margin-left:48px;margin-bottom:1px}
-.bubble.other{align-self:flex-start;background:#fff;border-radius:10px 10px 10px 2px;margin-right:48px;margin-bottom:1px}
-.bubble.me::before{content:"";position:absolute;right:-5px;top:0;width:7px;height:9px;background:#D9FDD3;clip-path:polygon(0 0,100% 0,0 100%)}
-.bubble.other::before{content:"";position:absolute;left:-5px;top:0;width:7px;height:9px;background:#fff;clip-path:polygon(100% 0,0 0,100% 100%)}
-.bubble .btext{display:inline}
-.time-wrap{float:right;display:inline-flex;align-items:center;gap:3px;margin:9px 0 0 6px;line-height:1}
-.time-txt{font-size:10px;color:#667781;letter-spacing:-.1px}
-.ticks{display:inline-flex;align-items:center}
-.ticks svg{width:13px;height:9px;display:block}
-.block-banner{background:#FFF3CD;border:1px solid #FFE69C;text-align:center;padding:10px;font-size:11px;line-height:1.4;border-radius:10px;color:#333;margin:8px}
-.block-banner b{color:#007AFF}
+.wa-head .head-text{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.15;min-width:0}
+.wa-head .head-text b{font-size:16.5px;font-weight:600}
+.wa-head .head-text small{font-size:12px;color:#666}
+.chat{flex:1;overflow-y:auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;background-color:#ECE5DD}
+.enc{font-size:10.5px;text-align:center;background:#FDEEB8;color:#3B2F00;padding:7px 10px;border-radius:8px;line-height:1.35;margin:6px 28px}
+.date{font-size:10.5px;background:#fff;padding:4px 9px;border-radius:8px;align-self:center;color:#555;margin:8px 0 4px}
+.bubble{max-width:68%;padding:5px 7px 4px;font-size:13px;line-height:1.3;position:relative;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bubble .btext img.emoji{width:16px;height:16px;vertical-align:-3px}
+.bubble.me{align-self:flex-end;background:#D9FDD3;border-radius:8px 8px 2px 8px;margin-left:52px}
+.bubble.other{align-self:flex-start;background:#fff;border-radius:8px 8px 8px 2px;margin-right:52px}
+.bubble.me::after{content:"";position:absolute;top:0;right:-7px;width:8px;height:12px;background:#D9FDD3;clip-path:polygon(0 0,100% 0,0 100%)}
+.bubble.other::after{content:"";position:absolute;top:0;left:-7px;width:8px;height:12px;background:#fff;clip-path:polygon(100% 0,0 0,100% 100%)}
+.reply-box{background:rgba(0,0,0,.06);border-radius:6px;padding:5px 7px 5px 8px;margin-bottom:4px;border-left:3px solid #00A884}
+.reply-box b{font-size:11px;color:#00A884;display:block}
+.reply-box span{font-size:12px;color:#444;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time-wrap{float:right;display:inline-flex;align-items:center;gap:3px;margin:10px 0 0 6px}
+.time-txt{font-size:9.5px;color:#667781}
+.ticks svg{width:14px;height:9px;display:block}
+.block-banner{background:#FFF3CD;text-align:center;padding:10px;font-size:11px;border-radius:10px;color:#333;margin:8px}
 .input-bar{background:#F6F6F6;padding:7px 8px 22px;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .input-bar .plus{width:34px;height:34px;background:#E9E9EA;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
 .input-bar .field{flex:1;background:#fff;border:.5px solid #D9D9D9;border-radius:20px;padding:9px 12px;font-size:15px;color:#999}
@@ -107,313 +116,229 @@ select option{background:#111}
 .story-screen{background:#000;color:#fff}
 .story-img{flex:1;position:relative;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .story-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.story-img .placeholder{color:#666;font-size:12px;letter-spacing:1px;text-align:center;padding:20px}
+.story-img .placeholder{color:#666;font-size:12px;text-align:center;padding:20px}
 .story-top{position:absolute;top:0;left:0;right:0;padding:10px 10px 0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
 .story-progress{display:flex;gap:4px;margin-bottom:10px}
-.story-progress span{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;position:relative}
-.story-progress span i{position:absolute;inset:0;background:#fff;width:100%}
+.story-progress span{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+.story-progress span i{position:absolute;inset:0;background:#fff}
 .story-user{display:flex;align-items:center;gap:8px}
 .story-ring{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);flex-shrink:0}
 .story-ring .avatar{width:100%;height:100%;border:2px solid #000}
-.story-user b{font-size:13px;display:flex;align-items:center;gap:4px}
-.verified-badge{width:14px;height:14px;background:#0095F6;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0}
+.story-user b{font-size:13px;display:flex;gap:4px;align-items:center}
+.verified-badge{width:14px;height:14px;background:#0095F6;border-radius:50%;display:inline-grid;place-items:center}
 .verified-badge svg{width:9px;height:9px}
-.story-user small{font-size:11px;opacity:.75}
 .story-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 10px 18px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);z-index:2}
-.story-caption p{font-size:14px;line-height:1.4;margin-bottom:10px}
+.story-caption p{font-size:14px;margin-bottom:10px}
 .story-actions{display:flex;align-items:center;gap:10px}
 .story-input{flex:1;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:9px 12px;font-size:13px;color:#ddd}
-/* STORY WA FIX - JAM GAK NEMPEL NAMA */
 .wa-status-top{position:absolute;top:0;left:0;right:0;padding:8px 10px 0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
 .wa-status-bar{display:flex;gap:3px;margin-bottom:12px}
-.wa-status-bar span{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;position:relative}
+.wa-status-bar span{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
 .wa-status-bar span i{position:absolute;inset:0;background:#fff}
 .wa-status-user{display:flex;align-items:center;gap:9px}
-.wa-status-user .avatar{width:36px;height:36px;border:none}
-.wa-status-user .wa-name-wrap{flex:1;display:flex;flex-direction:column;gap:3px;line-height:1.2}
-.wa-status-user .wa-name-wrap b{font-size:14px;color:#fff;line-height:1.2}
-.wa-status-user .wa-name-wrap small{font-size:11px;color:#ddd;line-height:1.2;margin-top:1px}
+.wa-status-user .avatar{width:36px;height:36px}
+.wa-name-wrap{flex:1;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.wa-name-wrap b{font-size:14px;color:#fff}
+.wa-name-wrap small{font-size:11px;color:#ddd}
 .wa-status-bottom{position:absolute;bottom:0;left:0;right:0;padding:12px 12px 22px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);z-index:3}
-.wa-status-caption{font-size:14px;line-height:1.4;margin-bottom:12px;text-align:center}
+.wa-status-caption{font-size:14px;text-align:center;margin-bottom:12px}
 .wa-status-actions{display:flex;align-items:center;gap:10px}
-.wa-status-views{display:flex;align-items:center;gap:5px;font-size:12px;margin-bottom:12px;justify-content:center;opacity:.95}
-/* CALL FIX - TOMBOL MERAH GAK KEPOTONG */
+.wa-status-views{display:flex;align-items:center;gap:5px;font-size:12px;margin-bottom:12px;justify-content:center}
 .call-screen{background:#000;color:#fff;position:relative;overflow:hidden}
 .call-bg{position:absolute;inset:0;background:#111;overflow:hidden}
 .call-bg img{width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.2)}
 .call-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column}
-.call-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:58px;gap:6px}
-.avatar-big{width:96px;height:96px;border-radius:50%;background:#333;display:grid;place-items:center;font-size:38px;font-weight:600;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2)}
+.call-center{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:58px;gap:6px}
+.avatar-big{width:96px;height:96px;border-radius:50%;background:#333;display:grid;place-items:center;font-size:38px;font-weight:600;overflow:hidden}
 .call-center h2{font-size:28px;font-weight:600;margin-top:10px}
 .call-center .nomor{font-size:14px;opacity:.7}
-.call-timer{font-size:15px;opacity:.85;margin-top:4px;font-variant-numeric:tabular-nums}
-.call-label{font-size:10px;letter-spacing:1.5px;opacity:.55;margin-top:6px;text-transform:uppercase}
+.call-timer{font-size:15px;opacity:.85;margin-top:4px}
+.call-label{font-size:10px;letter-spacing:1.5px;opacity:.55;margin-top:6px}
 .call-bottom{padding:0 22px 26px}
 .call-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-bottom:22px}
 .call-item{display:flex;flex-direction:column;align-items:center;gap:6px}
-.call-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;overflow:visible}
-.call-btn svg{width:22px;height:22px;flex-shrink:0}
-.call-item span{font-size:11px;opacity:.9}
-.call-end{width:64px;height:64px;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 28px rgba(255,59,48,.45);overflow:visible;padding:0}
-.call-end svg{width:24px;height:24px;flex-shrink:0;display:block}
+.call-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.call-btn svg{width:22px;height:22px}
+.call-item span{font-size:11px}
+.call-end{width:64px;height:64px;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.call-end svg{width:24px;height:24px;display:block}
 .hidden{display:none!important}
-@media(min-width:431px){body{align-items:center}.app{border-left:1px solid #1a1a1a;border-right:1px solid #1a1a1a;box-shadow:0 0 80px rgba(255,255,255,.07);min-height:100vh;max-height:100vh}}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <div class="logo"><div class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div><b>FAKE iOS</b><small>CHAT • STORY • CALL</small></div></div>
-    <div class="pill">iOS 27</div>
-  </div>
-  <div class="modes">
-    <div class="mode active" id="modeChat" onclick="setModeTab('chat')">CHAT</div>
-    <div class="mode" id="modeStory" onclick="setModeTab('story')">STORY IG</div>
-    <div class="mode" id="modeWa" onclick="setModeTab('wa')">STORY WA</div>
-    <div class="mode" id="modeCall" onclick="setModeTab('call')">CALL</div>
-  </div>
-  <div class="tabs">
-    <div class="tab active" id="tabEdit" onclick="showTab('edit')">EDIT</div>
-    <div class="tab" id="tabPreview" onclick="showTab('preview')">PREVIEW</div>
-  </div>
-    <!-- EDIT CHAT -->
-  <div class="content" id="editChat">
-    <label>Kontak Chat</label>
-    <input id="nama" value="Ayang" placeholder="Nama kontak">
-    <input id="status" value="online" placeholder="Status">
-    <div class="row"><input id="jamHP" value="23:47" placeholder="Jam"><input id="baterai" value="82" placeholder="Baterai %"></div>
-    <div class="toggle" style="margin-top:10px"><div><b>Sembunyikan % Baterai</b><small>Cuma icon baterai doang</small></div><div class="switch" id="switchHideBat" onclick="toggleHideBat()"></div></div>
-    <div class="toggle"><div><b>Sembunyikan Dynamic Island</b><small>Ilangin hitam kamera depan di atas preview</small></div><div class="switch" id="switchHideIsland" onclick="toggleHideIsland()"></div></div>
-    <div class="toggle"><div><b>Sembunyikan Pesan Terenkripsi</b><small>Ilangin banner kuning</small></div><div class="switch" id="switchHideEnc" onclick="toggleHideEnc()"></div></div>
-    <label>Foto Profil</label>
-    <label class="file-btn" for="foto"><div class="file-icon" id="fileIconChat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div><b id="fileNameChat">Pilih Foto Profil</b><small id="fileHintChat">JPG / PNG • Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="foto" accept="image/*" style="display:none">
-    <label>Tampilan</label><div class="row"><div class="chip active" id="chipLight" onclick="setLight('light')">LIGHT</div><div class="chip" id="chipDark" onclick="setLight('dark')">DARK</div></div>
-    <label>Mode Blokir</label><div class="toggle"><div><b>Kontak diblokir</b><small>Banner + input terkunci</small></div><div class="switch" id="switchBlock" onclick="toggleBlock()"></div></div>
-    <input id="blockText" value="You blocked Ayang" style="margin-top:10px">
-    <label>Tambah Chat + Tanggal</label>
-    <select id="siapa"><option value="other">Dia — Kiri / Putih</option><option value="me">Gue — Kanan / Hijau</option></select>
-    <textarea id="pesan" placeholder="Ketik chatnya... Coba emoji 😭🔥❤️"></textarea>
-    <div class="row"><input id="waktu" value="23:40" placeholder="Jam chat"><input id="tanggal" value="HARI INI" placeholder="Tanggal"></div>
-    <div class="row" style="margin-top:8px"><button class="chip" onclick="setTanggal('HARI INI')">HARI INI</button><button class="chip" onclick="setTanggal('KEMARIN')">KEMARIN</button><button class="chip" onclick="setTanggal('12 Des 2025')">12 DES 2025</button></div>
-    <button class="btn btn-white" onclick="tambah()">+ TAMBAH CHAT</button>
-    <label>List Chat (<span id="chatCount">0</span>)</label>
-    <div class="chat-list" id="chatList"><div style="text-align:center;opacity:.35;font-size:11px;padding:12px">Belum ada chat.</div></div>
-    <label>Template</label><div class="row"><button class="chip" onclick="template(1)">BUCIN 2 HARI</button><button class="chip" onclick="template(2)">DIBLOKIR</button><button class="chip" onclick="template(3)">NGUTANG</button></div>
-    <button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW</button>
-    <button class="btn btn-ghost" onclick="resetChat()">HAPUS SEMUA CHAT</button>
-  </div>
-  <!-- EDIT STORY IG -->
-  <div class="content hidden" id="editStory">
-    <label>Akun Story IG</label>
-    <input id="sNama" value="ayangcantik" placeholder="Username">
-    <input id="sJam" value="2j" placeholder="Waktu">
-    <input id="sCaption" value="best night ever" placeholder="Caption">
-    <div class="row"><input id="sLike" value="1.204" placeholder="Likes"><input id="sView" value="12.340" placeholder="Viewers"></div>
-    <label>Foto Profil</label>
-    <label class="file-btn" for="sFotoProfil"><div class="file-icon" id="fileIconSProf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><div><b id="fileNameSProf">Pilih Foto Profil</b><small>Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="sFotoProfil" accept="image/*" style="display:none">
-    <label>Foto Story</label>
-    <label class="file-btn" for="sFoto"><div class="file-icon" id="fileIconS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div><b id="fileNameS">Pilih Foto Story</b><small>Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="sFoto" accept="image/*" style="display:none">
-    <div class="row" style="margin-top:10px"><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80')">CEWEK</button><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80')">ALAM</button><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80')">KONSER</button></div>
-    <div class="toggle" style="margin-top:14px"><div><b>Centang Verified (Biru)</b><small>Harus ON biar badge muncul</small></div><div class="switch on" id="switchVerified" onclick="toggleVerified()"></div></div>
-    <div class="toggle"><div><b>Sembunyikan Dynamic Island</b><small>Ilangin hitam kamera depan</small></div><div class="switch" id="switchHideIsland2" onclick="toggleHideIsland()"></div></div>
-    <button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW STORY IG</button>
-  </div>
-  <!-- EDIT STORY WA -->
-  <div class="content hidden" id="editWa">
-    <label>Akun Status WA</label>
-    <input id="wNama" value="Ayang" placeholder="Nama kontak WA">
-    <input id="wJam" value="12 menit yang lalu" placeholder="Waktu">
-    <input id="wCaption" value="lagi gabut banget, temenin dong" placeholder="Caption">
-    <div class="row"><input id="wView" value="128" placeholder="Dilihat oleh"><input id="wLike" value="24" placeholder="Likes"></div>
-    <label>Foto Profil WA</label>
-    <label class="file-btn" for="wFotoProfil"><div class="file-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><div><b>Pilih Foto Profil WA</b><small>Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="wFotoProfil" accept="image/*" style="display:none">
-    <label>Foto Status WA</label>
-    <label class="file-btn" for="wFoto"><div class="file-icon" id="fileIconW"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div><b id="fileNameW">Pilih Foto Status</b><small>Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="wFoto" accept="image/*" style="display:none">
-    <div class="row" style="margin-top:10px"><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80')">SELFIE</button><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80')">MUKA</button><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80')">NONGKRONG</button></div>
-    <label>Tipe Status</label><select id="wTipe"><option value="foto">Foto Status</option><option value="teks">Status Teks Saja</option></select>
-    <div class="toggle" style="margin-top:12px"><div><b>Status Saya</b><small>ON = ada icon mata</small></div><div class="switch on" id="switchMyStatus" onclick="toggleMyStatus()"></div></div>
-    <div class="toggle"><div><b>Sembunyikan Dynamic Island</b><small>Ilangin hitam kamera depan</small></div><div class="switch" id="switchHideIsland3" onclick="toggleHideIsland()"></div></div>
-    <button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW STORY WA</button>
-  </div>
-  <!-- EDIT CALL -->
-  <div class="content hidden" id="editCall">
-    <label>Kontak Call</label>
-    <input id="cNama" value="Ayang" placeholder="Nama">
-    <input id="cNomor" value="+62 812-3456-7890" placeholder="Nomor">
-    <label>Foto Call</label>
-    <label class="file-btn" for="cFoto"><div class="file-icon" id="fileIconC"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><div><b id="fileNameC">Pilih Foto Call</b><small>Tap untuk pilih</small></div><span style="margin-left:auto;opacity:.4">›</span></label>
-    <input type="file" id="cFoto" accept="image/*" style="display:none">
-    <label>Durasi Call</label>
-    <div class="row"><input id="cMenit" type="number" value="2" placeholder="Menit"><input id="cDetik" type="number" value="47" placeholder="Detik"></div>
-    <div class="row"><button class="chip" onclick="setCallTime(0,32)">00:32</button><button class="chip" onclick="setCallTime(2,47)">02:47</button><button class="chip" onclick="setCallTime(14,20)">14:20</button><button class="chip" onclick="setCallTime(59,59)">59:59</button></div>
-    <label>Jenis Call</label><select id="cJenis"><option>WhatsApp Audio</option><option>WhatsApp Video</option><option>Telepon Biasa</option></select>
-    <label>Status Call</label><select id="cStatus"><option value="jalan">Lagi Jalan (timer jalan)</option><option value="diam">Diam di waktu yang lu set</option><option value="masuk">Panggilan Masuk</option></select>
-    <div class="toggle"><div><b>Sembunyikan Dynamic Island</b><small>Ilangin hitam kamera depan</small></div><div class="switch" id="switchHideIsland4" onclick="toggleHideIsland()"></div></div>
-    <button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW CALL</button>
-  </div>
-  <!-- PREVIEW -->
-  <div class="content hidden" id="pagePreview">
-    <div id="prevChat">
-      <div class="iphone" id="captureChat"><div class="screen"><div class="statusbar" id="statusbar"><span class="status-left" id="jamView">23:47</span><div class="island island-all"></div><span class="status-right"><svg width="17" height="11" viewBox="0 0 24 24" fill="black"><path d="M2 17h4v4H2zM8 12h4v9H8zM14 7h4v14h-4zM20 2h4v19h-4z"/></svg><span id="batText">82%</span><span class="battery"><span class="battery-body"><span class="battery-fill" id="batFill" style="width:82%"></span></span><span class="battery-cap"></span></span></span></div><div class="wa-head" id="waHead"><span class="back">‹</span><div class="avatar" id="av">A</div><div style="flex:1"><b id="namaView">Ayang</b><small id="statusView">online</small></div><span style="display:flex;gap:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="1.6"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="3"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></div><div class="chat" id="chatBox"></div><div class="input-bar" id="inputBar"><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><div class="field">Message</div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></div></div></div>
-    </div>
-    <div id="prevStory" class="hidden">
-      <div class="iphone" id="captureStory"><div class="screen story-screen"><div class="statusbar" style="background:#000;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82% <span class="battery"><span class="battery-body" style="border-color:rgba(255,255,255,.4)"><span class="battery-fill" style="width:82%;background:#fff"></span></span><span class="battery-cap" style="background:rgba(255,255,255,.5)"></span></span></span></div><div class="story-img"><img id="sImg" style="display:none"><div class="placeholder" id="sPlaceholder">UPLOAD FOTO STORY<br>ATAU PILIH TEMPLATE</div><div class="story-top"><div class="story-progress"><span><i></i></span><span style="opacity:.4"></span><span style="opacity:.4"></span></div><div class="story-user"><div class="story-ring"><div class="avatar" id="sAv">A</div></div><div><b id="sNamaView">ayangcantik <span class="verified-badge" id="sVerifBadge"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><path d="M20 6L9 17l-5-5"/></svg></span></b><small id="sJamView" style="color:#ddd">2j</small></div><div style="margin-left:auto;font-size:20px">•••</div></div></div><div class="story-caption"><p id="sCapView">best night ever</p><div class="story-actions"><div class="story-input">Send message</div><div style="display:flex;gap:6px;align-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="sLikeView" style="font-size:12px">1.204</span></div></div><div style="font-size:10px;opacity:.65;margin-top:8px">Viewed by <span id="sViewView">12.340</span> people</div></div></div></div></div>
-    </div>
-    <div id="prevWa" class="hidden">
-      <div class="iphone" id="captureWa"><div class="screen story-screen"><div class="statusbar" style="background:#000;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82% <span class="battery"><span class="battery-body" style="border-color:rgba(255,255,255,.4)"><span class="battery-fill" style="width:82%;background:#fff"></span></span><span class="battery-cap" style="background:rgba(255,255,255,.5)"></span></span></span></div><div class="story-img" id="wImgBox"><img id="wImg" style="display:none"><div class="placeholder" id="wPlaceholder" style="font-size:22px;line-height:1.3;font-weight:600;color:#fff;text-align:center;padding:30px">lagi gabut banget,<br>temenin dong</div><div class="wa-status-top"><div class="wa-status-bar"><span><i></i></span><span style="opacity:.35"></span><span style="opacity:.35"></span></div><div class="wa-status-user"><span style="font-size:22px;color:#fff">‹</span><div class="avatar" id="wAv">A</div><div class="wa-name-wrap"><b id="wNamaView">Ayang</b><small id="wJamView">12 menit yang lalu</small></div><span style="color:#fff;font-size:18px">•••</span></div></div><div class="wa-status-bottom"><div class="wa-status-caption" id="wCapView">lagi gabut banget, temenin dong</div><div class="wa-status-views" id="wViewsBox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Dilihat oleh <b id="wViewView">128</b> &nbsp;•&nbsp; <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <b id="wLikeView">24</b></div><div class="wa-status-actions"><div style="flex:1;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:9px 12px;font-size:12px;color:#ddd">Balas</div><div style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div></div></div></div></div>
-    </div>
-    <div id="prevCall" class="hidden">
-      <div class="iphone" id="captureCall"><div class="screen call-screen"><div class="call-bg" id="callBg"><img id="callBgImg" style="display:none"></div><div class="call-content"><div class="statusbar" style="background:transparent;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82% <span class="battery"><span class="battery-body" style="border-color:rgba(255,255,255,.4)"><span class="battery-fill" style="width:82%;background:#fff"></span></span><span class="battery-cap" style="background:rgba(255,255,255,.5)"></span></span></span></div><div class="call-center"><div class="avatar-big" id="cAv">A</div><h2 id="cNamaView">Ayang</h2><div class="nomor" id="cNomorView">+62 812-3456-7890</div><div class="call-timer" id="cTimer">02:47</div><div class="call-label" id="cJenisView">WHATSAPP AUDIO</div></div><div class="call-bottom"><div class="call-grid"><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>mute</span></div><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h.01M15 17h.01"/></svg></div><span>keypad</span></div><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><span>speaker</span></div><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><span>video</span></div><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg></div><span>add call</span></div><div class="call-item"><div class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><span>contacts</span></div></div><div class="call-end"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 2.59 3.4z" transform="rotate(135 12 12)"/></svg></div></div></div></div></div>
-    </div>
-    <div class="dl-box">
-      <b>DOWNLOAD HASIL — <span id="dlModeLabel">CHAT</span></b>
-      <p id="dlDesc">PNG — Paling jernih, cocok untuk diedit lagi.</p>
-      <div class="seg"><button id="btnPng" class="active" onclick="setFormat('png')">PNG</button><button id="btnJpg" onclick="setFormat('jpg')">JPG</button></div>
-      <button class="btn btn-white" id="btnDownload" onclick="downloadHasil()">DOWNLOAD SEBAGAI PNG</button>
-      <div class="hint" id="dlStatus">Hasilnya akan ke-download ke galeri / Download.</div>
-    </div>
-    <button class="btn btn-ghost" onclick="showTab('edit')">KEMBALI KE EDIT</button>
-  </div>
+<div class="top"><div class="logo"><div><b>ConTools</b><small>FAKE • LOW QUALITY</small></div></div><div class="pill">v6 FIX</div></div>
+<div id="pageHome"><div class="content">
+<div class="home-hero"><h1>Mau bikin<br>yang mana?</h1><p>Pilih salah satu.</p></div>
+<div class="home-card" onclick="goPage('fake')"><div class="icon">💬</div><div style="flex:1"><h2>FAKE iOS MAKER</h2><p>Fake Chat WA + Reply • Story IG • Story WA • Fake Call.</p><div style="font-size:10px;opacity:.6;margin-top:8px">4 MODE • TAP →</div></div></div>
+<div class="home-card" onclick="goPage('lq')"><div class="icon dark">🖼️</div><div style="flex:1"><h2>LOW QUALITY MAKER</h2><p>Bikin foto jadi burik / pecah / jadul.</p><div style="font-size:10px;opacity:.6;margin-top:8px">TAP →</div></div></div>
+</div></div>
+<div id="pageLQ" class="hidden"><div class="content">
+<div class="back-btn" onclick="goPage('home')">← Kembali ke Beranda</div>
+<h2 style="font-size:18px">LOW QUALITY MAKER</h2>
+<label>Foto Lu</label>
+<label class="file-btn" for="lqFile"><div class="file-icon" id="lqIcon">📷</div><div><b id="lqFileName">Pilih Foto</b><small>Tap untuk pilih</small></div></label>
+<input type="file" id="lqFile" accept="image/*" style="display:none">
+<label>Preview Burik</label>
+<div class="lq-preview" id="lqPreview"><span style="font-size:11px;opacity:.4">BELUM ADA FOTO</span></div>
+<label>Kualitas - <span id="lqQVal">15</span></label>
+<input type="range" class="range" id="lqQuality" min="2" max="80" value="15" oninput="updateLQ()">
+<label>Pixel - <span id="lqPVal">6</span></label>
+<input type="range" class="range" id="lqPixel" min="1" max="20" value="6" oninput="updateLQ()">
+<label>Noise - <span id="lqNVal">25</span></label>
+<input type="range" class="range" id="lqNoise" min="0" max="80" value="25" oninput="updateLQ()">
+<div class="row" style="margin-top:10px"><button class="chip" onclick="setLQPreset(30,3,10)">DIKIT</button><button class="chip" onclick="setLQPreset(12,8,35)">PAS</button><button class="chip" onclick="setLQPreset(5,16,60)">PARAH</button></div>
+<button class="btn btn-white" onclick="downloadLQ()">DOWNLOAD BURIK (JPG)</button>
+<button class="btn btn-ghost" onclick="resetLQ()">RESET</button>
+</div></div>
+<div id="pageFake" class="hidden">
+<div class="back-btn" style="padding:0 20px" onclick="goPage('home')">← Kembali ke Beranda</div>
+<div class="modes"><div class="mode active" id="modeChat" onclick="setModeTab('chat')">CHAT</div><div class="mode" id="modeStory" onclick="setModeTab('story')">STORY IG</div><div class="mode" id="modeWa" onclick="setModeTab('wa')">STORY WA</div><div class="mode" id="modeCall" onclick="setModeTab('call')">CALL</div></div>
+<div class="tabs"><div class="tab active" id="tabEdit" onclick="showTab('edit')">EDIT</div><div class="tab" id="tabPreview" onclick="showTab('preview')">PREVIEW</div></div>
+<div class="content" id="editChat">
+<label>Kontak Chat</label>
+<input id="nama" value="Ayang" placeholder="Nama kontak">
+<input id="status" value="online" placeholder="Status">
+<div class="row"><input id="jamHP" value="23:47"><input id="baterai" value="82"></div>
+<div class="toggle" style="margin-top:10px"><div><b>Sembunyikan % Baterai</b></div><div class="switch" id="switchHideBat" onclick="toggleHideBat()"></div></div>
+<div class="toggle"><div><b>Sembunyikan Dynamic Island</b></div><div class="switch" id="switchHideIsland" onclick="toggleHideIsland()"></div></div>
+<div class="toggle"><div><b>Sembunyikan Pesan Terenkripsi</b></div><div class="switch" id="switchHideEnc" onclick="toggleHideEnc()"></div></div>
+<label>Foto Profil</label>
+<label class="file-btn" for="foto"><div class="file-icon" id="fileIconChat">📷</div><div><b id="fileNameChat">Pilih Foto Profil</b><small id="fileHintChat">Tap untuk pilih</small></div></label>
+<input type="file" id="foto" accept="image/*" style="display:none">
+<label>Tampilan</label><div class="row"><div class="chip active" id="chipLight" onclick="setLight('light')">LIGHT</div><div class="chip" id="chipDark" onclick="setLight('dark')">DARK</div></div>
+<label>Mode Blokir</label><div class="toggle"><div><b>Kontak diblokir</b></div><div class="switch" id="switchBlock" onclick="toggleBlock()"></div></div>
+<input id="blockText" value="You blocked Ayang" style="margin-top:10px">
+<label>Tambah Chat + Reply</label>
+<select id="siapa"><option value="other">Dia — Kiri</option><option value="me">Gue — Kanan</option></select>
+<textarea id="pesan" placeholder="Ketik chat..."></textarea>
+<div class="row"><input id="waktu" value="23:40"><input id="tanggal" value="HARI INI"></div>
+<div class="row" style="margin-top:8px"><button class="chip" onclick="setTanggal('HARI INI')">HARI INI</button><button class="chip" onclick="setTanggal('KEMARIN')">KEMARIN</button><button class="chip" onclick="setTanggal('12 Des 2025')">12 DES</button></div>
+<div class="toggle" style="margin-top:12px"><div><b>Ini Chat Reply</b><small>Chat ini ngebalas chat di atasnya</small></div><div class="switch" id="switchReply" onclick="toggleReply()"></div></div>
+<div id="replyFields" class="hidden">
+<input id="replyNama" value="Ayang" placeholder="Nama yang di-reply">
+<input id="replyTeks" value="lagi apa?" placeholder="Isi chat yang di-reply" style="margin-top:8px">
 </div>
+<button class="btn btn-white" onclick="tambah()">+ TAMBAH CHAT</button>
+<label>List Chat (<span id="chatCount">0</span>)</label>
+<div class="chat-list" id="chatList"><div style="text-align:center;opacity:.35;font-size:11px;padding:12px">Belum ada chat.</div></div>
+<label>Template</label><div class="row"><button class="chip" onclick="template(1)">BUCIN + REPLY</button><button class="chip" onclick="template(2)">DIBLOKIR</button><button class="chip" onclick="template(3)">NGUTANG</button></div>
+<button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW</button>
+<button class="btn btn-ghost" onclick="resetChat()">HAPUS SEMUA</button>
+  </div>
+<div class="content hidden" id="editStory">
+<label>Akun Story IG</label>
+<input id="sNama" value="ayangcantik">
+<input id="sJam" value="2j">
+<input id="sCaption" value="best night ever">
+<div class="row"><input id="sLike" value="1.204"><input id="sView" value="12.340"></div>
+<label>Foto Profil</label>
+<label class="file-btn" for="sFotoProfil"><div class="file-icon" id="fileIconSProf">📷</div><div><b id="fileNameSProf">Pilih Foto Profil</b></div></label>
+<input type="file" id="sFotoProfil" accept="image/*" style="display:none">
+<label>Foto Story</label>
+<label class="file-btn" for="sFoto"><div class="file-icon" id="fileIconS">📷</div><div><b id="fileNameS">Pilih Foto Story</b></div></label>
+<input type="file" id="sFoto" accept="image/*" style="display:none">
+<div class="row" style="margin-top:10px"><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80')">CEWEK</button><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80')">ALAM</button><button class="chip" onclick="setStoryImg('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80')">KONSER</button></div>
+<div class="toggle" style="margin-top:14px"><div><b>Centang Verified (Biru)</b></div><div class="switch on" id="switchVerified" onclick="toggleVerified()"></div></div>
+<button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW IG</button>
+</div>
+<div class="content hidden" id="editWa">
+<label>Akun Status WA</label>
+<input id="wNama" value="Ayang">
+<input id="wJam" value="12 menit yang lalu">
+<input id="wCaption" value="lagi gabut banget, temenin dong">
+<div class="row"><input id="wView" value="128"><input id="wLike" value="24"></div>
+<label>Foto Profil WA</label>
+<label class="file-btn" for="wFotoProfil"><div class="file-icon">📷</div><div><b>Pilih Foto Profil WA</b></div></label>
+<input type="file" id="wFotoProfil" accept="image/*" style="display:none">
+<label>Foto Status WA</label>
+<label class="file-btn" for="wFoto"><div class="file-icon" id="fileIconW">📷</div><div><b id="fileNameW">Pilih Foto Status</b></div></label>
+<input type="file" id="wFoto" accept="image/*" style="display:none">
+<div class="row" style="margin-top:10px"><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80')">SELFIE</button><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80')">MUKA</button><button class="chip" onclick="setWaImg('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80')">NONGKRONG</button></div>
+<label>Tipe Status</label><select id="wTipe"><option value="foto">Foto Status</option><option value="teks">Status Teks Saja</option></select>
+<div class="toggle" style="margin-top:12px"><div><b>Status Saya</b></div><div class="switch on" id="switchMyStatus" onclick="toggleMyStatus()"></div></div>
+<button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW WA</button>
+</div>
+<div class="content hidden" id="editCall">
+<label>Kontak Call</label>
+<input id="cNama" value="Ayang">
+<input id="cNomor" value="+62 812-3456-7890">
+<label>Foto Call</label>
+<label class="file-btn" for="cFoto"><div class="file-icon" id="fileIconC">📷</div><div><b id="fileNameC">Pilih Foto Call</b></div></label>
+<input type="file" id="cFoto" accept="image/*" style="display:none">
+<label>Durasi Call</label>
+<div class="row"><input id="cMenit" type="number" value="2"><input id="cDetik" type="number" value="47"></div>
+<div class="row"><button class="chip" onclick="setCallTime(0,32)">00:32</button><button class="chip" onclick="setCallTime(2,47)">02:47</button><button class="chip" onclick="setCallTime(14,20)">14:20</button><button class="chip" onclick="setCallTime(59,59)">59:59</button></div>
+<label>Jenis Call</label><select id="cJenis"><option>WhatsApp Audio</option><option>WhatsApp Video</option><option>Telepon Biasa</option></select>
+<label>Status Call</label><select id="cStatus"><option value="jalan">Lagi Jalan</option><option value="diam">Diam</option><option value="masuk">Panggilan Masuk</option></select>
+<button class="btn btn-white" onclick="showTab('preview')">LIHAT PREVIEW CALL</button>
+  </div>
+<div class="content hidden" id="pagePreview">
+<div id="prevChat"><div class="iphone" id="captureChat"><div class="screen"><div class="statusbar" id="statusbar"><span class="status-left" id="jamView">23:47</span><div class="island island-all"></div><span class="status-right"><span class="ios-signal"><span></span><span></span><span></span><span></span></span><span id="batText">82%</span><span class="battery"><span class="battery-body"><span class="battery-fill" id="batFill" style="width:82%"></span></span><span class="battery-cap"></span></span></span></div><div class="wa-head" id="waHead"><span class="back">‹</span><div class="avatar" id="av">A</div><div class="head-text"><b id="namaView">Ayang</b><small id="statusView">online</small></div><span style="display:flex;gap:14px">📹 📞</span></div><div class="chat" id="chatBox"></div><div class="input-bar" id="inputBar"><span class="plus">+</span><div class="field">Message</div></div></div></div></div>
+<div id="prevStory" class="hidden"><div class="iphone" id="captureStory"><div class="screen story-screen"><div class="statusbar" style="background:#000;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82% <span class="battery"><span class="battery-body" style="border-color:rgba(255,255,255,.4)"><span class="battery-fill" style="width:82%;background:#fff"></span></span></span></span></div><div class="story-img"><img id="sImg" style="display:none"><div class="placeholder" id="sPlaceholder">UPLOAD FOTO STORY</div><div class="story-top"><div class="story-progress"><span><i></i></span><span style="opacity:.4"></span><span style="opacity:.4"></span></div><div class="story-user"><div class="story-ring"><div class="avatar" id="sAv">A</div></div><div><b id="sNamaView">ayangcantik <span class="verified-badge" id="sVerifBadge"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><path d="M20 6L9 17l-5-5"/></svg></span></b><small id="sJamView" style="color:#ddd">2j</small></div><div style="margin-left:auto">•••</div></div></div><div class="story-caption"><p id="sCapView">best night ever</p><div class="story-actions"><div class="story-input">Send message</div><span id="sLikeView">1.204</span></div><div style="font-size:10px;opacity:.65;margin-top:8px">Viewed by <span id="sViewView">12.340</span></div></div></div></div></div></div>
+<div id="prevWa" class="hidden"><div class="iphone" id="captureWa"><div class="screen story-screen"><div class="statusbar" style="background:#000;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82%</span></div><div class="story-img" id="wImgBox"><img id="wImg" style="display:none"><div class="placeholder" id="wPlaceholder">lagi gabut banget,<br>temenin dong</div><div class="wa-status-top"><div class="wa-status-bar"><span><i></i></span><span style="opacity:.35"></span><span style="opacity:.35"></span></div><div class="wa-status-user"><span style="font-size:22px;color:#fff">‹</span><div class="avatar" id="wAv">A</div><div class="wa-name-wrap"><b id="wNamaView">Ayang</b><small id="wJamView">12 menit yang lalu</small></div><span style="color:#fff">•••</span></div></div><div class="wa-status-bottom"><div class="wa-status-caption" id="wCapView">lagi gabut banget, temenin dong</div><div class="wa-status-views" id="wViewsBox">Dilihat oleh <b id="wViewView">128</b> • ❤️ <b id="wLikeView">24</b></div><div class="wa-status-actions"><div style="flex:1;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:9px 12px;font-size:12px;color:#ddd">Balas</div></div></div></div></div></div></div>
+<div id="prevCall" class="hidden"><div class="iphone" id="captureCall"><div class="screen call-screen"><div class="call-bg"><img id="callBgImg" style="display:none"></div><div class="call-content"><div class="statusbar" style="background:transparent;color:#fff"><span class="status-left">23:47</span><div class="island island-all"></div><span class="status-right">82%</span></div><div class="call-center"><div class="avatar-big" id="cAv">A</div><h2 id="cNamaView">Ayang</h2><div class="nomor" id="cNomorView">+62 812-3456-7890</div><div class="call-timer" id="cTimer">02:47</div><div class="call-label" id="cJenisView">WHATSAPP AUDIO</div></div><div class="call-bottom"><div class="call-grid"><div class="call-item"><div class="call-btn">🎤</div><span>mute</span></div><div class="call-item"><div class="call-btn">⌨️</div><span>keypad</span></div><div class="call-item"><div class="call-btn">🔊</div><span>speaker</span></div><div class="call-item"><div class="call-btn">📹</div><span>video</span></div><div class="call-item"><div class="call-btn">👤+</div><span>add call</span></div><div class="call-item"><div class="call-btn">📒</div><span>contacts</span></div></div><div class="call-end">📞</div></div></div></div></div></div>
+<div class="dl-box"><b>DOWNLOAD — <span id="dlModeLabel">CHAT</span></b><p id="dlDesc">PNG paling jernih.</p><div class="seg"><button id="btnPng" class="active" onclick="setFormat('png')">PNG</button><button id="btnJpg" onclick="setFormat('jpg')">JPG</button></div><button class="btn btn-white" id="btnDownload" onclick="downloadHasil()">DOWNLOAD PNG</button><div class="hint" id="dlStatus">Cek galeri / Download.</div></div>
+<button class="btn btn-ghost" onclick="showTab('edit')">KEMBALI KE EDIT</button>
+</div></div></div>
 <script>
-let chats=[];let blocked=false;let dark=false;let format='png';let currentMode='chat';let verified=true;let myStatus=true;let hideBat=false;let hideEnc=false;let hideIsland=false;let callSec=167;let callTimerInt=null;
+let chats=[],blocked=false,dark=false,format='png',currentMode='chat',verified=true,myStatus=true,hideBat=false,hideEnc=false,hideIsland=false,isReply=false,callSec=167,callTimerInt=null;
+let lqImg=null,lqCanvas=null;
 const nama=document.getElementById('nama'),statusEl=document.getElementById('status');
-function setModeTab(m){
-  currentMode=m;
-  ['chat','story','wa','call'].forEach(x=>{
-    let btn=document.getElementById('mode'+x.charAt(0).toUpperCase()+x.slice(1));
-    if(btn) btn.classList.toggle('active',x===m);
-    let editEl=document.getElementById('edit'+x.charAt(0).toUpperCase()+x.slice(1));
-    if(editEl) editEl.classList.toggle('hidden',x!==m);
-  });
-  document.getElementById('dlModeLabel').textContent=m.toUpperCase();
-  showTab('edit');
-  if(m==='call') startCallTimer(); else stopCallTimer();
-}
-function showTab(t){
-  let isEdit=t==='edit';
-  ['Chat','Story','Wa','Call'].forEach(x=>{
-    let el=document.getElementById('edit'+x);
-    if(el) el.classList.toggle('hidden',!(isEdit && currentMode===x.toLowerCase()));
-  });
-  document.getElementById('pagePreview').classList.toggle('hidden',isEdit);
-  document.getElementById('tabEdit').classList.toggle('active',isEdit);
-  document.getElementById('tabPreview').classList.toggle('active',!isEdit);
-  if(!isEdit){
-    document.getElementById('prevChat').classList.toggle('hidden',currentMode!=='chat');
-    document.getElementById('prevStory').classList.toggle('hidden',currentMode!=='story');
-    document.getElementById('prevWa').classList.toggle('hidden',currentMode!=='wa');
-    document.getElementById('prevCall').classList.toggle('hidden',currentMode!=='call');
-    if(currentMode==='chat') render();
-    if(currentMode==='call') updateCallPreview();
-    if(currentMode==='story') updateStoryPreview();
-    if(currentMode==='wa') updateWaPreview();
-  }
-}
+function goPage(p){document.getElementById('pageHome').classList.toggle('hidden',p!=='home');document.getElementById('pageLQ').classList.toggle('hidden',p!=='lq');document.getElementById('pageFake').classList.toggle('hidden',p!=='fake');window.scrollTo(0,0);if(p==='fake')showTab('edit');}
+function setModeTab(m){currentMode=m;['chat','story','wa','call'].forEach(x=>{let b=document.getElementById('mode'+x.charAt(0).toUpperCase()+x.slice(1));if(b)b.classList.toggle('active',x===m);let e=document.getElementById('edit'+x.charAt(0).toUpperCase()+x.slice(1));if(e)e.classList.toggle('hidden',x!==m);});document.getElementById('dlModeLabel').textContent=m.toUpperCase();showTab('edit');if(m==='call')startCallTimer();else stopCallTimer();}
+function showTab(t){let isEdit=t==='edit';['Chat','Story','Wa','Call'].forEach(x=>{let e=document.getElementById('edit'+x);if(e)e.classList.toggle('hidden',!(isEdit&&currentMode===x.toLowerCase()));});document.getElementById('pagePreview').classList.toggle('hidden',isEdit);document.getElementById('tabEdit').classList.toggle('active',isEdit);document.getElementById('tabPreview').classList.toggle('active',!isEdit);if(!isEdit){document.getElementById('prevChat').classList.toggle('hidden',currentMode!=='chat');document.getElementById('prevStory').classList.toggle('hidden',currentMode!=='story');document.getElementById('prevWa').classList.toggle('hidden',currentMode!=='wa');document.getElementById('prevCall').classList.toggle('hidden',currentMode!=='call');if(currentMode==='chat')render();if(currentMode==='call')updateCallPreview();if(currentMode==='story')updateStoryPreview();if(currentMode==='wa')updateWaPreview();}}
 function toggleHideBat(){hideBat=!hideBat;document.getElementById('switchHideBat').classList.toggle('on',hideBat);updateBattery();}
 function toggleHideEnc(){hideEnc=!hideEnc;document.getElementById('switchHideEnc').classList.toggle('on',hideEnc);render();}
-function toggleHideIsland(){
-  hideIsland=!hideIsland;
-  document.querySelectorAll('[id^="switchHideIsland"]').forEach(el=>el.classList.toggle('on',hideIsland));
-  document.querySelectorAll('.island-all').forEach(el=>el.classList.toggle('hidden-island',hideIsland));
-}
-function updateBattery(){let v=parseInt(document.getElementById('baterai').value||82);let txt=document.getElementById('batText');if(txt) txt.style.display=hideBat?'none':'inline';let fill=document.getElementById('batFill');if(fill) fill.style.width=v+'%';if(v<=20&&fill)fill.style.background='#FF3B30';else if(fill)fill.style.background='#000';}
+function toggleHideIsland(){hideIsland=!hideIsland;document.getElementById('switchHideIsland').classList.toggle('on',hideIsland);document.querySelectorAll('.island-all').forEach(e=>e.classList.toggle('hidden-island',hideIsland));}
+function toggleReply(){isReply=!isReply;document.getElementById('switchReply').classList.toggle('on',isReply);document.getElementById('replyFields').classList.toggle('hidden',!isReply);}
+function updateBattery(){let v=parseInt(document.getElementById('baterai').value||82);let t=document.getElementById('batText');if(t)t.style.display=hideBat?'none':'inline';let f=document.getElementById('batFill');if(f)f.style.width=v+'%';}
 function setTanggal(t){document.getElementById('tanggal').value=t;}
-nama.oninput=()=>{document.getElementById('namaView').textContent=nama.value||'Nama';document.getElementById('av').textContent=(nama.value||'A')[0].toUpperCase();}
-statusEl.oninput=()=>{if(!blocked) document.getElementById('statusView').textContent=statusEl.value;}
+nama.oninput=()=>{document.getElementById('namaView').textContent=nama.value||'Nama';document.getElementById('av').textContent=(nama.value||'A')[0].toUpperCase();};
+statusEl.oninput=()=>{if(!blocked)document.getElementById('statusView').textContent=statusEl.value;};
 document.getElementById('jamHP').oninput=e=>document.getElementById('jamView').textContent=e.target.value;
 document.getElementById('baterai').oninput=()=>updateBattery();
-document.getElementById('foto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('av').innerHTML=`<img src="${u}">`;document.getElementById('fileIconChat').innerHTML=`<img src="${u}">`;document.getElementById('fileNameChat').textContent=f.name;document.getElementById('fileHintChat').textContent='Terpilih • Tap untuk ganti';};
-document.getElementById('blockText').oninput=()=>{if(blocked) render()};
-function setLight(m){dark=(m==='dark');document.getElementById('chipLight').classList.toggle('active',!dark);document.getElementById('chipDark').classList.toggle('active',dark);let sb=document.getElementById('statusbar'),head=document.getElementById('waHead'),bar=document.getElementById('inputBar');if(dark){document.getElementById('chatBox').style.backgroundColor='#0B141A';sb.style.background='#1F2C34';sb.style.color='#fff';head.style.background='#1F2C34';head.style.color='#fff';head.style.borderColor='#2a3942';bar.style.background='#1F2C34';document.getElementById('namaView').style.color='#fff';}else{document.getElementById('chatBox').style.backgroundColor='#EFEAE2';sb.style.background='#F6F6F6';sb.style.color='#000';head.style.background='#F6F6F6';head.style.color='#000';head.style.borderColor='#e5e5e5';bar.style.background='#F6F6F6';document.getElementById('namaView').style.color='#000';}}
+document.getElementById('foto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('av').innerHTML=`<img src="${u}">`;document.getElementById('fileIconChat').innerHTML=`<img src="${u}">`;document.getElementById('fileNameChat').textContent=f.name;};
+document.getElementById('blockText').oninput=()=>{if(blocked)render();};
+function setLight(m){dark=(m==='dark');document.getElementById('chipLight').classList.toggle('active',!dark);document.getElementById('chipDark').classList.toggle('active',dark);let sb=document.getElementById('statusbar'),h=document.getElementById('waHead'),b=document.getElementById('inputBar');if(dark){document.getElementById('chatBox').style.backgroundColor='#0B141A';sb.style.background='#1F2C34';sb.style.color='#fff';h.style.background='#1F2C34';h.style.color='#fff';b.style.background='#1F2C34';}else{document.getElementById('chatBox').style.backgroundColor='#ECE5DD';sb.style.background='#F6F6F6';sb.style.color='#000';h.style.background='#F6F6F6';h.style.color='#000';b.style.background='#F6F6F6';}}
 function toggleBlock(){blocked=!blocked;document.getElementById('switchBlock').classList.toggle('on',blocked);render();}
-function renderChatList(){
-  let list=document.getElementById('chatList');document.getElementById('chatCount').textContent=chats.length;
-  if(!chats.length){list.innerHTML='<div style="text-align:center;opacity:.35;font-size:11px;padding:12px">Belum ada chat.</div>';return;}
-  let lastDate='';let html='';
-  chats.forEach((c,i)=>{
-    if(c.tanggal!==lastDate){html+=`<div style="font-size:10px;letter-spacing:1px;opacity:.5;margin-top:6px;text-align:center">— ${c.tanggal} —</div>`;lastDate=c.tanggal;}
-    html+=`<div class="chat-item ${c.siapa}"><span class="dot"></span><div class="txt"><b>${c.siapa==='me'?'Gue':'Dia'} • ${c.tanggal} • ${c.waktu}</b><span>${c.teks.replace(/</g,'&lt;')}</span></div><button class="del" onclick="hapusChat(${i})">×</button></div>`;
-  });
-  list.innerHTML=html;
-}
+function renderChatList(){let list=document.getElementById('chatList');document.getElementById('chatCount').textContent=chats.length;if(!chats.length){list.innerHTML='<div style="text-align:center;opacity:.35;font-size:11px;padding:12px">Belum ada chat.</div>';return;}let last='';let html='';chats.forEach((c,i)=>{if(c.tanggal!==last){html+=`<div style="text-align:center;font-size:10px;opacity:.5">— ${c.tanggal} —</div>`;last=c.tanggal;}let rep=c.isReply?`<span class="reply-badge">↩ REPLY ke ${c.replyNama}: "${c.replyTeks}"</span>`:'';html+=`<div class="chat-item ${c.siapa}"><span class="dot"></span><div class="txt"><b>${c.siapa==='me'?'Gue':'Dia'} • ${c.tanggal} • ${c.waktu}</b><span>${c.teks.replace(/</g,'&lt;')}</span>${rep}</div><button class="del" onclick="hapusChat(${i})">×</button></div>`;});list.innerHTML=html;}
 function hapusChat(i){chats.splice(i,1);renderChatList();render();}
-// CENTANG WA IPHONE ASLI - PISAH DARI JAM
-function waTicks(){return `<span class="ticks"><svg viewBox="0 0 18 12" fill="none"><path d="M1 6.5L5.5 11L11 1.5" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6.5L11.5 11L17 1.5" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;}
-function render(){
-  let box=document.getElementById('chatBox');
-  let html='';
-  if(!hideEnc) html+=`<div class="enc">Messages are end-to-end encrypted<br>No one outside of this chat, not even WhatsApp, can read or listen to them.</div>`;
-  let lastDate='';
-  chats.forEach(c=>{
-    if(c.tanggal!==lastDate){html+=`<div class="date">${c.tanggal.toUpperCase()}</div>`;lastDate=c.tanggal;}
-    let ticks=c.siapa==='me'?waTicks():'';
-    html+=`<div class="bubble ${c.siapa}"><span class="btext">${c.teks}</span><span class="time-wrap"><span class="time-txt">${c.waktu}</span>${ticks}</span></div>`;
-  });
-  if(blocked){let bt=document.getElementById('blockText').value||`You blocked ${nama.value||'Ayang'}`;html+=`<div class="block-banner">${bt}<br><b>Tap to unblock</b></div>`;document.getElementById('inputBar').innerHTML=`<span>You can't send messages to this contact</span>`;document.getElementById('inputBar').classList.add('locked');document.getElementById('statusView').textContent='';}
-  else{document.getElementById('inputBar').innerHTML=`<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><div class="field">Message</div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>`;document.getElementById('inputBar').classList.remove('locked');document.getElementById('statusView').textContent=statusEl.value;}
-  box.innerHTML=html;box.scrollTop=box.scrollHeight;
-}
-function tambah(){let t=document.getElementById('pesan').value.trim();if(!t)return alert('Isi chat dulu!');let tg=document.getElementById('tanggal').value.trim()||'HARI INI';chats.push({siapa:document.getElementById('siapa').value,teks:t,waktu:document.getElementById('waktu').value||'23:40',tanggal:tg});document.getElementById('pesan').value='';renderChatList();render();}
+function waTicks(){return `<span class="ticks"><svg viewBox="0 0 18 12" fill="none"><path d="M1.2 6.2L5.2 10.2L10.8 1.2" stroke="#53BDEB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 6.2L11.2 10.2L16.8 1.2" stroke="#53BDEB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;}
+function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function render(){let box=document.getElementById('chatBox');let html='';if(!hideEnc)html+=`<div class="enc">Messages are end-to-end encrypted<br>No one outside of this chat can read them.</div>`;let last='';chats.forEach(c=>{if(c.tanggal!==last){html+=`<div class="date">${c.tanggal.toUpperCase()}</div>`;last=c.tanggal;}let ticks=c.siapa==='me'?waTicks():'';let rep=c.isReply?`<div class="reply-box"><b>${esc(c.replyNama)}</b><span>${esc(c.replyTeks)}</span></div>`:'';
+html+=`<div class="bubble ${c.siapa}">${rep}<span class="btext">${esc(c.teks)}</span><span class="time-wrap"><span class="time-txt">${c.waktu}</span>${ticks}</span></div>`;});
+if(blocked){let bt=document.getElementById('blockText').value;html+=`<div class="block-banner">${bt}<br><b>Tap to unblock</b></div>`;document.getElementById('inputBar').innerHTML=`<span>You can't send messages</span>`;document.getElementById('inputBar').classList.add('locked');}else{document.getElementById('inputBar').innerHTML=`<span class="plus">+</span><div class="field">Message</div>`;document.getElementById('inputBar').classList.remove('locked');document.getElementById('statusView').textContent=statusEl.value;}
+box.innerHTML=html;try{if(window.twemoji)twemoji.parse(box,{folder:'svg',ext:'.svg'});}catch(e){}box.scrollTop=box.scrollHeight;}
+function tambah(){let t=document.getElementById('pesan').value.trim();if(!t)return alert('Isi chat dulu!');let tg=document.getElementById('tanggal').value.trim()||'HARI INI';let rn=document.getElementById('replyNama').value.trim()||'Ayang';let rt=document.getElementById('replyTeks').value.trim()||'lagi apa?';chats.push({siapa:document.getElementById('siapa').value,teks:t,waktu:document.getElementById('waktu').value||'23:40',tanggal:tg,isReply:isReply,replyNama:rn,replyTeks:rt});document.getElementById('pesan').value='';renderChatList();render();}
 function resetChat(){chats=[];renderChatList();render();}
-function template(n){if(n==1)chats=[{siapa:'other',teks:'lagi apa? 😭',waktu:'23:40',tanggal:'KEMARIN'},{siapa:'me',teks:'lagi kangen kamu ❤️',waktu:'23:41',tanggal:'KEMARIN'},{siapa:'other',teks:'ih gombal 🔥',waktu:'09:12',tanggal:'HARI INI'},{siapa:'me',teks:'beneran',waktu:'09:13',tanggal:'HARI INI'}];if(n==2){chats=[{siapa:'me',teks:'kenapa aku diblokir?',waktu:'22:00',tanggal:'HARI INI'},{siapa:'other',teks:'capek.',waktu:'22:01',tanggal:'HARI INI'}];if(!blocked)toggleBlock();document.getElementById('blockText').value=`You blocked ${nama.value||'Ayang'}`;}if(n==3)chats=[{siapa:'other',teks:'bro pinjem 50k',waktu:'20:00',tanggal:'HARI INI'},{siapa:'me',teks:'anjir lagi',waktu:'20:01',tanggal:'HARI INI'},{siapa:'other',teks:'besok gue ganti 100k sumpah',waktu:'20:01',tanggal:'HARI INI'}];renderChatList();render();showTab('preview');}
-function updateStoryPreview(){
-  document.getElementById('sNamaView').childNodes[0].textContent=document.getElementById('sNama').value+' ';
-  document.getElementById('sJamView').textContent=document.getElementById('sJam').value;
-  document.getElementById('sCapView').textContent=document.getElementById('sCaption').value;
-  document.getElementById('sLikeView').textContent=document.getElementById('sLike').value;
-  document.getElementById('sViewView').textContent=document.getElementById('sView').value;
-  document.getElementById('sAv').textContent=(document.getElementById('sNama').value||'A')[0].toUpperCase();
-  document.getElementById('sVerifBadge').style.display=verified?'inline-grid':'none';
-}
+function template(n){if(n==1)chats=[{siapa:'other',teks:'lagi apa? 😭',waktu:'23:40',tanggal:'KEMARIN',isReply:false,replyNama:'',replyTeks:''},{siapa:'me',teks:'lagi kangen kamu ❤️',waktu:'23:41',tanggal:'KEMARIN',isReply:true,replyNama:'Ayang',replyTeks:'lagi apa? 😭'},{siapa:'other',teks:'ih gombal 🔥😂',waktu:'09:12',tanggal:'HARI INI',isReply:true,replyNama:'Gue',replyTeks:'lagi kangen kamu ❤️'}];if(n==2){chats=[{siapa:'me',teks:'kenapa aku diblokir?',waktu:'22:00',tanggal:'HARI INI',isReply:false,replyNama:'',replyTeks:''},{siapa:'other',teks:'capek.',waktu:'22:01',tanggal:'HARI INI',isReply:false,replyNama:'',replyTeks:''}];if(!blocked)toggleBlock();}if(n==3)chats=[{siapa:'other',teks:'bro pinjem 50k',waktu:'20:00',tanggal:'HARI INI',isReply:false,replyNama:'',replyTeks:''},{siapa:'me',teks:'anjir lagi',waktu:'20:01',tanggal:'HARI INI',isReply:false,replyNama:'',replyTeks:''}];renderChatList();render();showTab('preview');}
+function updateStoryPreview(){document.getElementById('sNamaView').childNodes[0].textContent=document.getElementById('sNama').value+' ';document.getElementById('sJamView').textContent=document.getElementById('sJam').value;document.getElementById('sCapView').textContent=document.getElementById('sCaption').value;document.getElementById('sLikeView').textContent=document.getElementById('sLike').value;document.getElementById('sViewView').textContent=document.getElementById('sView').value;document.getElementById('sAv').textContent=(document.getElementById('sNama').value||'A')[0].toUpperCase();document.getElementById('sVerifBadge').style.display=verified?'inline-grid':'none';}
 ['sNama','sJam','sCaption','sLike','sView'].forEach(id=>document.getElementById(id).oninput=updateStoryPreview);
-document.getElementById('sFotoProfil').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('sAv').innerHTML=`<img src="${u}">`;document.getElementById('fileIconSProf').innerHTML=`<img src="${u}">`;document.getElementById('fileNameSProf').textContent=f.name;};
-document.getElementById('sFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('sImg').src=u;document.getElementById('sImg').style.display='block';document.getElementById('sPlaceholder').style.display='none';document.getElementById('fileIconS').innerHTML=`<img src="${u}">`;document.getElementById('fileNameS').textContent=f.name;};
+document.getElementById('sFotoProfil').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('sAv').innerHTML=`<img src="${u}">`;document.getElementById('fileIconSProf').innerHTML=`<img src="${u}">`;};
+document.getElementById('sFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('sImg').src=u;document.getElementById('sImg').style.display='block';document.getElementById('sPlaceholder').style.display='none';};
 function setStoryImg(url){document.getElementById('sImg').src=url;document.getElementById('sImg').style.display='block';document.getElementById('sPlaceholder').style.display='none';}
 function toggleVerified(){verified=!verified;document.getElementById('switchVerified').classList.toggle('on',verified);updateStoryPreview();}
-function updateWaPreview(){
-  let tipe=document.getElementById('wTipe').value;
-  document.getElementById('wNamaView').textContent=document.getElementById('wNama').value||'Nama';
-  document.getElementById('wJamView').textContent=document.getElementById('wJam').value;
-  document.getElementById('wCapView').textContent=document.getElementById('wCaption').value;
-  document.getElementById('wViewView').textContent=document.getElementById('wView').value;
-  document.getElementById('wLikeView').textContent=document.getElementById('wLike').value;
-  document.getElementById('wAv').textContent=(document.getElementById('wNama').value||'A')[0].toUpperCase();
-  document.getElementById('wViewsBox').style.display=myStatus?'flex':'none';
-  if(tipe==='teks'){document.getElementById('wImg').style.display='none';document.getElementById('wPlaceholder').style.display='block';document.getElementById('wPlaceholder').innerHTML=document.getElementById('wCaption').value.replace(/\n/g,'<br>');document.getElementById('wImgBox').style.background='#0a0a0a';}
-  else{document.getElementById('wImgBox').style.background='#222';if(document.getElementById('wImg').src && document.getElementById('wImg').style.display==='block'){document.getElementById('wPlaceholder').style.display='none';}else{document.getElementById('wPlaceholder').style.display='block';document.getElementById('wPlaceholder').innerHTML='UPLOAD FOTO STATUS WA<br><span style="font-size:11px;opacity:.6;font-weight:400">atau pilih template di EDIT</span>';}}
-}
+function updateWaPreview(){let tipe=document.getElementById('wTipe').value;document.getElementById('wNamaView').textContent=document.getElementById('wNama').value||'Nama';document.getElementById('wJamView').textContent=document.getElementById('wJam').value;document.getElementById('wCapView').textContent=document.getElementById('wCaption').value;document.getElementById('wViewView').textContent=document.getElementById('wView').value;document.getElementById('wLikeView').textContent=document.getElementById('wLike').value;document.getElementById('wAv').textContent=(document.getElementById('wNama').value||'A')[0].toUpperCase();document.getElementById('wViewsBox').style.display=myStatus?'flex':'none';if(tipe==='teks'){document.getElementById('wImg').style.display='none';document.getElementById('wPlaceholder').style.display='block';document.getElementById('wPlaceholder').innerHTML=document.getElementById('wCaption').value;document.getElementById('wImgBox').style.background='#0a0a0a';}else{document.getElementById('wImgBox').style.background='#222';if(document.getElementById('wImg').src&&document.getElementById('wImg').style.display==='block'){document.getElementById('wPlaceholder').style.display='none';}}}
 ['wNama','wJam','wCaption','wView','wLike','wTipe'].forEach(id=>document.getElementById(id).oninput=updateWaPreview);
-document.getElementById('wFotoProfil').onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('wAv').innerHTML=`<img src="${URL.createObjectURL(f)}">`};
-document.getElementById('wFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('wImg').src=u;document.getElementById('wImg').style.display='block';document.getElementById('wPlaceholder').style.display='none';document.getElementById('fileIconW').innerHTML=`<img src="${u}">`;document.getElementById('fileNameW').textContent=f.name;document.getElementById('wTipe').value='foto';updateWaPreview();};
+document.getElementById('wFotoProfil').onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('wAv').innerHTML=`<img src="${URL.createObjectURL(f)}">`;};
+document.getElementById('wFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('wImg').src=u;document.getElementById('wImg').style.display='block';document.getElementById('wPlaceholder').style.display='none';document.getElementById('wTipe').value='foto';updateWaPreview();};
 function setWaImg(url){document.getElementById('wImg').src=url;document.getElementById('wImg').style.display='block';document.getElementById('wPlaceholder').style.display='none';document.getElementById('wTipe').value='foto';updateWaPreview();}
 function toggleMyStatus(){myStatus=!myStatus;document.getElementById('switchMyStatus').classList.toggle('on',myStatus);updateWaPreview();}
-function fmt(sec){let m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function fmt(s){let m=Math.floor(s/60),d=s%60;return String(m).padStart(2,'0')+':'+String(d).padStart(2,'0');}
 function setCallTime(m,s){document.getElementById('cMenit').value=m;document.getElementById('cDetik').value=s;callSec=m*60+s;updateCallPreview();}
-function updateCallPreview(){document.getElementById('cNamaView').textContent=document.getElementById('cNama').value||'Nama';document.getElementById('cNomorView').textContent=document.getElementById('cNomor').value;document.getElementById('cJenisView').textContent=document.getElementById('cJenis').value.toUpperCase();document.getElementById('cAv').textContent=(document.getElementById('cNama').value||'A')[0].toUpperCase();let st=document.getElementById('cStatus').value;if(st==='masuk'){document.getElementById('cTimer').textContent='Panggilan Masuk • Geser untuk menjawab';}else{document.getElementById('cTimer').textContent=fmt(callSec);}}
-function startCallTimer(){stopCallTimer();let st=document.getElementById('cStatus').value;if(st!=='jalan')return;callSec=parseInt(document.getElementById('cMenit').value||0)*60+parseInt(document.getElementById('cDetik').value||0);callTimerInt=setInterval(()=>{callSec++;document.getElementById('cTimer').textContent=fmt(callSec);},1000);}
+function updateCallPreview(){document.getElementById('cNamaView').textContent=document.getElementById('cNama').value||'Nama';document.getElementById('cNomorView').textContent=document.getElementById('cNomor').value;document.getElementById('cJenisView').textContent=document.getElementById('cJenis').value.toUpperCase();document.getElementById('cAv').textContent=(document.getElementById('cNama').value||'A')[0].toUpperCase();let st=document.getElementById('cStatus').value;document.getElementById('cTimer').textContent=st==='masuk'?'Panggilan Masuk':fmt(callSec);}
+function startCallTimer(){stopCallTimer();if(document.getElementById('cStatus').value!=='jalan')return;callSec=parseInt(document.getElementById('cMenit').value||0)*60+parseInt(document.getElementById('cDetik').value||0);callTimerInt=setInterval(()=>{callSec++;document.getElementById('cTimer').textContent=fmt(callSec);},1000);}
 function stopCallTimer(){if(callTimerInt)clearInterval(callTimerInt);callTimerInt=null;}
-['cNama','cNomor','cJenis','cStatus','cMenit','cDetik'].forEach(id=>{document.getElementById(id).oninput=()=>{if(id==='cMenit'||id==='cDetik'){callSec=parseInt(document.getElementById('cMenit').value||0)*60+parseInt(document.getElementById('cDetik').value||0);}updateCallPreview();if(id==='cStatus')startCallTimer();}});
-document.getElementById('cFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('cAv').innerHTML=`<img src="${u}">`;document.getElementById('callBgImg').src=u;document.getElementById('callBgImg').style.display='block';document.getElementById('fileIconC').innerHTML=`<img src="${u}">`;document.getElementById('fileNameC').textContent=f.name;};
-function setFormat(f){format=f;document.getElementById('btnPng').classList.toggle('active',f==='png');document.getElementById('btnJpg').classList.toggle('active',f==='jpg');document.getElementById('btnDownload').textContent=f==='png'?'DOWNLOAD SEBAGAI PNG':'DOWNLOAD SEBAGAI JPG';document.getElementById('dlDesc').innerHTML=f==='png'?'PNG — Paling jernih, cocok untuk diedit lagi.':'JPG — File lebih kecil, cocok langsung upload ke Story / TikTok.';}
-async function downloadHasil(){
-  let btn=document.getElementById('btnDownload'),status=document.getElementById('dlStatus');
-  btn.disabled=true;btn.textContent='MEMPROSES...';status.textContent='Tunggu sebentar, lagi render...';
-  try{
-    let elId=currentMode==='chat'?'captureChat':currentMode==='story'?'captureStory':currentMode==='wa'?'captureWa':'captureCall';
-    let el=document.getElementById(elId);
-    let canvas=await html2canvas(el,{scale:3,backgroundColor:'#000000',useCORS:true,logging:false});
-    let link=document.createElement('a');let name=`fake-${currentMode}-ios-v4`;
-    if(format==='jpg'){link.href=canvas.toDataURL('image/jpeg',0.92);link.download=name+'.jpg';}else{link.href=canvas.toDataURL('image/png');link.download=name+'.png';}
-    link.click();status.textContent='Berhasil! Cek galeri / Download lu.';
-  }catch(e){status.textContent='Gagal render. Screenshot manual aja: Power + Volume Up.';}
-  btn.disabled=false;btn.textContent=format==='png'?'DOWNLOAD SEBAGAI PNG':'DOWNLOAD SEBAGAI JPG';
-}
+['cNama','cNomor','cJenis','cStatus','cMenit','cDetik'].forEach(id=>{document.getElementById(id).oninput=()=>{if(id==='cMenit'||id==='cDetik')callSec=parseInt(document.getElementById('cMenit').value||0)*60+parseInt(document.getElementById('cDetik').value||0);updateCallPreview();if(id==='cStatus')startCallTimer();}});
+document.getElementById('cFoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('cAv').innerHTML=`<img src="${u}">`;document.getElementById('callBgImg').src=u;document.getElementById('callBgImg').style.display='block';};
+function setFormat(f){format=f;document.getElementById('btnPng').classList.toggle('active',f==='png');document.getElementById('btnJpg').classList.toggle('active',f==='jpg');document.getElementById('btnDownload').textContent=f==='png'?'DOWNLOAD PNG':'DOWNLOAD JPG';}
+async function downloadHasil(){let b=document.getElementById('btnDownload'),s=document.getElementById('dlStatus');b.disabled=true;b.textContent='MEMPROSES...';try{let elId=currentMode==='chat'?'captureChat':currentMode==='story'?'captureStory':currentMode==='wa'?'captureWa':'captureCall';let el=document.getElementById(elId);let canvas=await html2canvas(el,{scale:3,backgroundColor:'#000',useCORS:true});let a=document.createElement('a');if(format==='jpg'){a.href=canvas.toDataURL('image/jpeg',0.92);a.download='fake-'+currentMode+'.jpg';}else{a.href=canvas.toDataURL('image/png');a.download='fake-'+currentMode+'.png';}a.click();s.textContent='Berhasil!';}catch(e){s.textContent='Gagal, screenshot manual aja.';}b.disabled=false;b.textContent=format==='png'?'DOWNLOAD PNG':'DOWNLOAD JPG';}
+document.getElementById('lqFile').onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('lqFileName').textContent=f.name;let u=URL.createObjectURL(f);document.getElementById('lqIcon').innerHTML=`<img src="${u}">`;let img=new Image();img.onload=()=>{lqImg=img;updateLQ();};img.src=u;};
+function setLQPreset(q,p,n){document.getElementById('lqQuality').value=q;document.getElementById('lqPixel').value=p;document.getElementById('lqNoise').value=n;updateLQ();}
+function updateLQ(){let q=parseInt(document.getElementById('lqQuality').value);let px=parseInt(document.getElementById('lqPixel').value);let ns=parseInt(document.getElementById('lqNoise').value);document.getElementById('lqQVal').textContent=q;document.getElementById('lqPVal').textContent=px;document.getElementById('lqNVal').textContent=ns;if(!lqImg)return;let w=lqImg.width,h=lqImg.height;let sw=Math.max(20,Math.floor(w/px));let sh=Math.max(20,Math.floor(h/px));let tmp=document.createElement('canvas');tmp.width=sw;tmp.height=sh;let tc=tmp.getContext('2d');tc.imageSmoothingEnabled=false;tc.drawImage(lqImg,0,0,sw,sh);lqCanvas=document.createElement('canvas');lqCanvas.width=w;lqCanvas.height=h;let ctx=lqCanvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,0,w,h);if(ns>0){let id=ctx.getImageData(0,0,w,h);let d=id.data;for(let i=0;i<d.length;i+=4){let n=(Math.random()-0.5)*ns*2;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}ctx.putImageData(id,0,0);}let prev=document.getElementById('lqPreview');prev.innerHTML='';lqCanvas.style.width='100%';prev.appendChild(lqCanvas);}
+function downloadLQ(){if(!lqCanvas)return alert('Upload foto dulu!');let q=parseInt(document.getElementById('lqQuality').value)/100;let a=document.createElement('a');a.href=lqCanvas.toDataURL('image/jpeg',Math.max(0.02,q));a.download='low-quality.jpg';a.click();}
+function resetLQ(){lqImg=null;lqCanvas=null;document.getElementById('lqPreview').innerHTML='BELUM ADA FOTO';document.getElementById('lqFile').value='';}
 render();renderChatList();updateStoryPreview();updateWaPreview();updateCallPreview();updateBattery();
 </script>
 </body>
